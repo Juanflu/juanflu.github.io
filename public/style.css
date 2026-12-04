@@ -7,33 +7,34 @@
 /* ── 1. Custom Properties (Design Tokens) ───────────────── */
 :root {
   /* Colors — light mode */
-  --color-bg:         #fafafa;
-  --color-surface:    #ffffff;
-  --color-border:     #e8e8e8;
-  --color-text:       #111111;
+  --color-bg: #fafafa;
+  --color-surface: #ffffff;
+  --color-border: #e8e8e8;
+  --color-text: #111111;
   --color-text-muted: #6b6b6b;
-  --color-accent:     #2563eb;        /* muted blue */
+  --color-accent: #2563eb; /* muted blue */
   --color-accent-hover: #1d4ed8;
-  --color-tag-bg:     #eef2ff;
-  --color-tag-text:   #3730a3;
-  --color-badge-bg:   #dcfce7;
+  --color-tag-bg: #eef2ff;
+  --color-tag-text: #3730a3;
+  --color-badge-bg: #dcfce7;
   --color-badge-text: #166534;
   --color-timeline-line: #e8e8e8;
 
   /* Typography */
-  --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont,
-               'Segoe UI', Helvetica, Arial, sans-serif;
-  --font-size-base: 1rem;       /* 16px */
+  --font-sans:
+    "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    Helvetica, Arial, sans-serif;
+  --font-size-base: 1rem; /* 16px */
   --line-height: 1.7;
 
   /* Spacing scale */
-  --space-1:  0.25rem;
-  --space-2:  0.5rem;
-  --space-3:  0.75rem;
-  --space-4:  1rem;
-  --space-5:  1.25rem;
-  --space-6:  1.5rem;
-  --space-8:  2rem;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
   --space-10: 2.5rem;
   --space-12: 3rem;
   --space-16: 4rem;
@@ -50,8 +51,8 @@
   --radius-lg: 16px;
 
   /* Shadows */
-  --shadow-sm:  0 1px 3px rgba(0,0,0,.07), 0 1px 2px rgba(0,0,0,.04);
-  --shadow-md:  0 4px 12px rgba(0,0,0,.08), 0 2px 4px rgba(0,0,0,.04);
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.07), 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08), 0 2px 4px rgba(0, 0, 0, 0.04);
 
   /* Transitions */
   --transition: 200ms ease;
@@ -59,20 +60,20 @@
 
 /* Dark mode tokens */
 html.dark {
-  --color-bg:         #0f0f0f;
-  --color-surface:    #1a1a1a;
-  --color-border:     #2a2a2a;
-  --color-text:       #f0f0f0;
+  --color-bg: #0f0f0f;
+  --color-surface: #1a1a1a;
+  --color-border: #2a2a2a;
+  --color-text: #f0f0f0;
   --color-text-muted: #888888;
-  --color-accent:     #60a5fa;
+  --color-accent: #60a5fa;
   --color-accent-hover: #93c5fd;
-  --color-tag-bg:     #1e2a4a;
-  --color-tag-text:   #93c5fd;
-  --color-badge-bg:   #14532d;
+  --color-tag-bg: #1e2a4a;
+  --color-tag-text: #93c5fd;
+  --color-badge-bg: #14532d;
   --color-badge-text: #86efac;
   --color-timeline-line: #2a2a2a;
-  --shadow-sm:  0 1px 3px rgba(0,0,0,.3);
-  --shadow-md:  0 4px 12px rgba(0,0,0,.4);
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.4);
 }
 
 /* ── Skip Link ─────────────────────────────────────────── */
@@ -96,7 +97,9 @@ html.dark {
 }
 
 /* ── 2. Reset & Base ────────────────────────────────────── */
-*, *::before, *::after {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
@@ -115,12 +118,18 @@ body {
   line-height: var(--line-height);
   background-color: var(--color-bg);
   color: var(--color-text);
-  transition: background-color var(--transition), color var(--transition);
+  transition:
+    background-color var(--transition),
+    color var(--transition);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-img, svg { display: block; max-width: 100%; }
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
 
 a {
   color: var(--color-accent);
@@ -128,7 +137,9 @@ a {
   transition: color var(--transition);
 }
 
-a:hover { color: var(--color-accent-hover); }
+a:hover {
+  color: var(--color-accent-hover);
+}
 
 a:focus-visible,
 button:focus-visible {
@@ -137,7 +148,10 @@ button:focus-visible {
   border-radius: var(--radius-sm);
 }
 
-ul, ol { list-style: none; }
+ul,
+ol {
+  list-style: none;
+}
 
 /* ── 3. Layout Utilities ────────────────────────────────── */
 .container {
@@ -156,13 +170,15 @@ ul, ol { list-style: none; }
   align-items: center;
   background-color: var(--color-bg);
   border-bottom: 1px solid var(--color-border);
-  transition: background-color var(--transition), border-color var(--transition);
+  transition:
+    background-color var(--transition),
+    border-color var(--transition);
 }
 
 /* Backdrop blur via pseudo-element so it doesn't create a stacking context
    that would trap position:fixed children (the mobile menu) */
 .site-header::before {
-  content: '';
+  content: "";
   position: absolute;
   inset: 0;
   backdrop-filter: blur(8px);
@@ -220,8 +236,10 @@ ul, ol { list-style: none; }
   background: transparent;
   color: var(--color-text-muted);
   cursor: pointer;
-  transition: color var(--transition), border-color var(--transition),
-              background-color var(--transition);
+  transition:
+    color var(--transition),
+    border-color var(--transition),
+    background-color var(--transition);
 }
 
 .theme-toggle:hover {
@@ -230,11 +248,19 @@ ul, ol { list-style: none; }
 }
 
 /* Show moon in light mode (click to go dark), sun in dark mode (click to go light) */
-.icon--moon { display: block; }
-.icon--sun  { display: none; }
+.icon--moon {
+  display: block;
+}
+.icon--sun {
+  display: none;
+}
 
-html.dark .icon--moon { display: none; }
-html.dark .icon--sun  { display: block; }
+html.dark .icon--moon {
+  display: none;
+}
+html.dark .icon--sun {
+  display: block;
+}
 
 /* Font Awesome icon sizing */
 .theme-toggle i[class*="fa-"] {
@@ -265,7 +291,9 @@ html.dark .icon--sun  { display: block; }
   height: 2px;
   background-color: var(--color-text);
   border-radius: 2px;
-  transition: transform var(--transition), opacity var(--transition);
+  transition:
+    transform var(--transition),
+    opacity var(--transition);
 }
 
 /* Hamburger open state */
@@ -358,8 +386,11 @@ html.dark .icon--sun  { display: block; }
   font-weight: 500;
   border-radius: var(--radius-md);
   cursor: pointer;
-  transition: background-color var(--transition), color var(--transition),
-              border-color var(--transition), box-shadow var(--transition);
+  transition:
+    background-color var(--transition),
+    color var(--transition),
+    border-color var(--transition),
+    box-shadow var(--transition);
   text-decoration: none;
   white-space: nowrap;
   border: 1px solid transparent;
@@ -409,8 +440,10 @@ html.dark .icon--sun  { display: block; }
   border-radius: var(--radius-lg);
   display: flex;
   flex-direction: column;
-  transition: border-color var(--transition), box-shadow var(--transition),
-              transform var(--transition);
+  transition:
+    border-color var(--transition),
+    box-shadow var(--transition),
+    transform var(--transition);
 }
 
 .card__link::after {
@@ -477,7 +510,7 @@ html.dark .icon--sun  { display: block; }
 
 /* Vertical line */
 .timeline::before {
-  content: '';
+  content: "";
   position: absolute;
   left: calc(var(--space-6) - 1px);
   top: var(--space-3);
@@ -509,7 +542,9 @@ html.dark .icon--sun  { display: block; }
   border: 2px solid var(--color-bg);
   box-shadow: 0 0 0 2px var(--color-accent);
   transform: translateX(-50%);
-  transition: background-color var(--transition), box-shadow var(--transition);
+  transition:
+    background-color var(--transition),
+    box-shadow var(--transition);
 }
 
 .timeline__item:not(:first-child) .timeline__marker {
@@ -823,7 +858,9 @@ html.dark .icon--sun  { display: block; }
 .fade-in {
   opacity: 0;
   transform: translateY(16px);
-  transition: opacity 0.55s ease, transform 0.55s ease;
+  transition:
+    opacity 0.55s ease,
+    transform 0.55s ease;
 }
 
 .fade-in.is-visible {
@@ -832,10 +869,18 @@ html.dark .icon--sun  { display: block; }
 }
 
 /* Stagger children within grids */
-.projects-grid .fade-in:nth-child(2) { transition-delay: 80ms; }
-.projects-grid .fade-in:nth-child(3) { transition-delay: 160ms; }
-.timeline .fade-in:nth-child(2) { transition-delay: 80ms; }
-.timeline .fade-in:nth-child(3) { transition-delay: 160ms; }
+.projects-grid .fade-in:nth-child(2) {
+  transition-delay: 80ms;
+}
+.projects-grid .fade-in:nth-child(3) {
+  transition-delay: 160ms;
+}
+.timeline .fade-in:nth-child(2) {
+  transition-delay: 80ms;
+}
+.timeline .fade-in:nth-child(3) {
+  transition-delay: 160ms;
+}
 
 /* ── 14. Legal Pages ───────────────────────────────────── */
 .legal-section {
@@ -1011,7 +1056,16 @@ html.dark .icon--sun  { display: block; }
 
 /* ── 17. Print ──────────────────────────────────────────── */
 @media print {
-  .site-header, .theme-toggle { display: none; }
-  .fade-in { opacity: 1; transform: none; }
-  body { background: white; color: black; }
+  .site-header,
+  .theme-toggle {
+    display: none;
+  }
+  .fade-in {
+    opacity: 1;
+    transform: none;
+  }
+  body {
+    background: white;
+    color: black;
+  }
 }
