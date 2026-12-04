@@ -16,5 +16,6 @@ Static personal site (Astro 7, Node >=22.12) for https://juanflu.github.io, plus
 ## Gotchas
 
 - `Layout.astro` derives `og:url` and `canonical` from `Astro.url` + `site`. Do not hardcode a domain.
+- `compressHTML: true` is set on purpose. Astro 7 defaults to `"jsx"`, which strips spaces at line breaks before inline tags (`at<strong>`). Keep it unless you add `{" "}` everywhere.
 - `astro.config.mjs` sets `site` to https://juanflu.github.io, no `base`; it deploys via `.github/workflows/deploy.yml` on push to `develop` (Pages source must be "GitHub Actions").
 - `AUDIT.md` is a design/accessibility audit report. Many of its file references (`index.html`, `style.css:199`) predate the Astro migration. Treat it as history.
