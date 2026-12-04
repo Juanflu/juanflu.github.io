@@ -11,6 +11,8 @@ const {
   title,
   description = "Juan Flores is an engineering leader based in Barcelona, Spain, with 10+ years of experience in software development. Currently Engineering Manager at SCRM - Lidl International Hub.",
 } = Astro.props;
+
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 ---
 
 <!doctype html>
@@ -23,7 +25,7 @@ const {
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://juanflores.me/" />
+    <meta property="og:url" content={canonicalURL} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:site_name" content="Juan Flores" />
@@ -34,7 +36,7 @@ const {
     <meta name="twitter:description" content={description} />
 
     <!-- Canonical -->
-    <link rel="canonical" href="https://juanflores.me/" />
+    <link rel="canonical" href={canonicalURL} />
 
     <!-- Favicon -->
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />

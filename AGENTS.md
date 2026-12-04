@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Static personal site (Astro 7, Node >=22.12) for juanflores.me, plus Timón app pages (app, support, privacy, terms). No tests, linter, typecheck, or CI. README.md is the unmodified Astro starter; ignore it.
+Static personal site (Astro 7, Node >=22.12) for https://juanflu.github.io, plus Timón app pages (app, support, privacy, terms). No tests, linter or typecheck. Deploy is the only CI. README.md is the unmodified Astro starter; ignore it.
 
 ## Commands
 
@@ -15,6 +15,6 @@ Static personal site (Astro 7, Node >=22.12) for juanflores.me, plus Timón app 
 
 ## Gotchas
 
-- `Layout.astro` hardcodes `og:url` and `canonical` to `https://juanflores.me/` for every page. Fix this per page if you touch SEO.
-- `astro.config.mjs` sets `site` to juanflores.me, no `base`; it deploys via `.github/workflows/deploy.yml` on push to `develop` (Pages source must be "GitHub Actions"; custom domain lives in repo settings, not a CNAME file).
+- `Layout.astro` derives `og:url` and `canonical` from `Astro.url` + `site`. Do not hardcode a domain.
+- `astro.config.mjs` sets `site` to https://juanflu.github.io, no `base`; it deploys via `.github/workflows/deploy.yml` on push to `develop` (Pages source must be "GitHub Actions").
 - `AUDIT.md` is a design/accessibility audit report. Many of its file references (`index.html`, `style.css:199`) predate the Astro migration. Treat it as history.
