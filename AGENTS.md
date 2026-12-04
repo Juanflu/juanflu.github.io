@@ -5,6 +5,7 @@ Static personal site (Astro 7, Node >=22.12) for https://juanflu.github.io, plus
 ## Commands
 
 - `npm run dev` (localhost:4321), `npm run build` (-> `dist/`), `npm run preview`
+- `npm run format` runs `prettier --write .` on the whole repo. Run it before committing, since no lint script exists.
 
 ## Structure
 
